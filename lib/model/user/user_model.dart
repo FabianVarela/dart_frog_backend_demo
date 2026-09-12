@@ -5,15 +5,14 @@ part 'user_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class UserModel {
-  const UserModel({
+  const new({
     required this.name,
     required this.age,
     required this.serverMessage,
     required this.address,
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) =>
-      _$UserModelFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 
   UserModel copyWith({
     String? name,

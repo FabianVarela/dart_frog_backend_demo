@@ -71,9 +71,7 @@ Future<Response> onRequest(RequestContext context) async {
                     'payload': {'data': result},
                   }),
                 );
-                channel.sink.add(
-                  jsonEncode({'id': id, 'type': 'complete'}),
-                );
+                channel.sink.add(jsonEncode({'id': id, 'type': 'complete'}));
               }
 
             case 'stop':
@@ -117,5 +115,5 @@ Future<Response> onRequest(RequestContext context) async {
     );
   });
 
-  return handler(context);
+  return await handler(context);
 }

@@ -24,7 +24,7 @@ class WebSocketHandler {
 
   static Future<Response> handleConnection(RequestContext context) async {
     final colorManagerCubit = context.read<ColorManagerCubit>();
-    return webSocketHandler((channel, protocol) {
+    return await webSocketHandler((channel, protocol) {
       final userId = const Uuid().v4();
 
       _connections[userId] = channel;
@@ -79,10 +79,7 @@ class WebSocketHandler {
       _sendToUser(
         context,
         userId,
-        jsonEncode({
-          'type': 'error',
-          'payload': 'Invalid message format',
-        }),
+        jsonEncode({'type': 'error', 'payload': 'Invalid message format'}),
       );
     }
   }

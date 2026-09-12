@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:dart_frog_backend_demo/model/user/user_model.dart';
 
 class GraphQLSubscriptions {
-  GraphQLSubscriptions._();
+  new _();
 
   static final GraphQLSubscriptions _instance = GraphQLSubscriptions._();
   static GraphQLSubscriptions get instance => _instance;

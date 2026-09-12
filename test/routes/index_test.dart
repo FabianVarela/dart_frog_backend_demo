@@ -22,9 +22,8 @@ void main() {
 
     // Mock Uri
     when(() => mockRequest.uri).thenReturn(mockUri);
-    when(() => mockUri.resolve(any())).thenAnswer(
-      (_) => Uri.parse('http://localhost:8080/'),
-    );
+    when(() => mockUri.resolve(any()))
+        .thenAnswer((_) => Uri.parse('http://localhost:8080/'));
   });
 
   group('GET /', () {

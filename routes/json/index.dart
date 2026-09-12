@@ -12,7 +12,7 @@ curl --request POST --url http://localhost:8080/json \
 */
 
 FutureOr<Response> onRequest(RequestContext context) async {
-  return switch (context.request.method) {
+  return await switch (context.request.method) {
     .get => _get(context),
     .post => _post(context),
     _ => Response(statusCode: HttpStatus.methodNotAllowed),

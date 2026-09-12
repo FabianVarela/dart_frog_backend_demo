@@ -4,14 +4,13 @@ part 'address_model.g.dart';
 
 @JsonSerializable()
 class AddressModel {
-  const AddressModel({
+  const new({
     required this.street,
     required this.number,
     required this.zipCode,
   });
 
-  factory AddressModel.fromJson(Map<String, dynamic> json) =>
-      _$AddressModelFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$AddressModelFromJson(json);
 
   final String street;
   final int number;

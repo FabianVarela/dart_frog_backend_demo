@@ -1,8 +1,9 @@
 import 'dart:io';
+
 import 'package:dart_frog/dart_frog.dart';
 
 class RateLimiter {
-  RateLimiter({required this.maxRequests, required this.windowDuration});
+  new({required this.maxRequests, required this.windowDuration});
 
   final int maxRequests;
   final Duration windowDuration;

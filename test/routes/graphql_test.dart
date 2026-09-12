@@ -20,9 +20,8 @@ void main() {
 
     when(() => mockContext.request).thenReturn(mockRequest);
     when(() => mockRequest.uri).thenReturn(mockUri);
-    when(() => mockUri.resolve(any())).thenAnswer(
-      (_) => Uri.parse('http://localhost:8080/graphql'),
-    );
+    when(() => mockUri.resolve(any()))
+        .thenAnswer((_) => Uri.parse('http://localhost:8080/graphql'));
 
     // Mock providers for GraphQL schema
     when(() => mockContext.read<String>()).thenReturn(mockServerMessage);
@@ -33,9 +32,8 @@ void main() {
     test('responds with 200 and user data for users query', () async {
       // Arrange
       when(() => mockRequest.method).thenReturn(.post);
-      when(() => mockRequest.json()).thenAnswer(
-        (_) async => {'query': '{ users { name age } }'},
-      );
+      when(() => mockRequest.json())
+          .thenAnswer((_) async => {'query': '{ users { name age } }'});
 
       // Act
       final response = await route.onRequest(mockContext);
@@ -51,9 +49,9 @@ void main() {
     test('responds with 200 for findUser query with id argument', () async {
       // Arrange
       when(() => mockRequest.method).thenReturn(.post);
-      when(() => mockRequest.json()).thenAnswer(
-        (_) async => {'query': '{ findUser(id: 1) { name age } }'},
-      );
+      when(
+        () => mockRequest.json(),
+      ).thenAnswer((_) async => {'query': '{ findUser(id: 1) { name age } }'});
 
       // Act
       final response = await route.onRequest(mockContext);
@@ -106,9 +104,8 @@ void main() {
     test('responds with 400 when query field is missing', () async {
       // Arrange
       when(() => mockRequest.method).thenReturn(.post);
-      when(() => mockRequest.json()).thenAnswer(
-        (_) async => {'notQuery': 'some value'},
-      );
+      when(() => mockRequest.json())
+          .thenAnswer((_) async => {'notQuery': 'some value'});
 
       // Act
       final response = await route.onRequest(mockContext);
@@ -124,9 +121,7 @@ void main() {
     test('responds with 400 when body is not a Map', () async {
       // Arrange
       when(() => mockRequest.method).thenReturn(.post);
-      when(() => mockRequest.json()).thenAnswer(
-        (_) async => 'invalid body',
-      );
+      when(() => mockRequest.json()).thenAnswer((_) async => 'invalid body');
 
       // Act
       final response = await route.onRequest(mockContext);
@@ -187,9 +182,8 @@ void main() {
     test('deleteUser mutation returns true', () async {
       // Arrange
       when(() => mockRequest.method).thenReturn(.post);
-      when(() => mockRequest.json()).thenAnswer(
-        (_) async => {'query': 'mutation { deleteUser(id: 1) }'},
-      );
+      when(() => mockRequest.json())
+          .thenAnswer((_) async => {'query': 'mutation { deleteUser(id: 1) }'});
 
       // Act
       final response = await route.onRequest(mockContext);

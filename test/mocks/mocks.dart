@@ -3,11 +3,11 @@ import 'package:dart_frog_backend_demo/model/address/address_model.dart';
 import 'package:dart_frog_backend_demo/model/user/user_model.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockRequestContext extends Mock implements RequestContext {}
+class MockRequestContext extends Mock implements RequestContext;
 
-class MockRequest extends Mock implements Request {}
+class MockRequest extends Mock implements Request;
 
-class MockUri extends Mock implements Uri {}
+class MockUri extends Mock implements Uri;
 
 const mockServerMessage = 'Welcome to Not The Dart Side!';
 const mockAddress = AddressModel(

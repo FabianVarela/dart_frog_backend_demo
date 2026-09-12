@@ -8,18 +8,24 @@ part of 'color_model.dart';
 
 ColorMixModel _$ColorMixModelFromJson(Map<String, dynamic> json) =>
     ColorMixModel(
-      currentColor: _$recordConvert(
-        json['currentColor'],
-        ($jsonValue) => (
-          blue: ($jsonValue['blue'] as num).toInt(),
-          green: ($jsonValue['green'] as num).toInt(),
-          red: ($jsonValue['red'] as num).toInt(),
-        ),
-      ),
-      users: (json['users'] as List<dynamic>).map((e) => e as String).toList(),
-      colorHistory: (json['colorHistory'] as List<dynamic>)
-          .map((e) => ColorModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      currentColor:
+          _$recordConvert(
+            json['currentColor'],
+            ($jsonValue) => (
+              blue: ($jsonValue['blue'] as num).toInt(),
+              green: ($jsonValue['green'] as num).toInt(),
+              red: ($jsonValue['red'] as num).toInt(),
+            ),
+          ) ??
+          (red: 128, green: 128, blue: 128),
+      users:
+          (json['users'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+          const [],
+      colorHistory:
+          (json['colorHistory'] as List<dynamic>?)
+              ?.map((e) => ColorModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$ColorMixModelToJson(ColorMixModel instance) =>

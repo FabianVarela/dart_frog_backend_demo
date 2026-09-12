@@ -47,7 +47,7 @@ Handler middleware(Handler handler) {
       .use((handler) {
         return (context) async {
           WebSocketHandler.initialize(context);
-          return handler(context);
+          return await handler(context);
         };
       })
       .use(_colorManagerProvider())

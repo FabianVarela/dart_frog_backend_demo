@@ -56,9 +56,9 @@ void main() {
       when(() => mockContext.read<String>()).thenReturn(mockServerMessage);
       when(() => mockContext.read<AddressModel>()).thenReturn(mockAddress);
 
-      when(() => mockRequest.json()).thenAnswer(
-        (_) async => <String, dynamic>{'name': 'Dash', 'age': 42},
-      );
+      when(
+        () => mockRequest.json(),
+      ).thenAnswer((_) async => <String, dynamic>{'name': 'Dash', 'age': 42});
 
       // Act
       final response = await route.onRequest(mockContext);

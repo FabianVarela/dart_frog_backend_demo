@@ -21,11 +21,7 @@ void main() {
           name: 'Test User',
           age: 25,
           serverMessage: 'Created',
-          address: AddressModel(
-            street: 'Test St',
-            number: 123,
-            zipCode: 12345,
-          ),
+          address: AddressModel(street: 'Test St', number: 123, zipCode: 12345),
         );
 
         final completer = Completer<UserModel>();

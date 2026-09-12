@@ -6,7 +6,7 @@ import 'package:dart_frog_backend_demo/model/user/user_model.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
-import '../../../routes/json/[id].dart' as route;
+import '../../../routes/json/%5Bid%5D.dart' as route;
 import '../../mocks/mocks.dart';
 
 void main() {
@@ -57,9 +57,9 @@ void main() {
       when(() => mockRequest.method).thenReturn(.put);
       when(() => mockContext.read<AddressModel>()).thenReturn(mockAddress);
 
-      when(() => mockRequest.json()).thenAnswer(
-        (_) async => <String, dynamic>{'name': 'Dash', 'age': 42},
-      );
+      when(
+        () => mockRequest.json(),
+      ).thenAnswer((_) async => <String, dynamic>{'name': 'Dash', 'age': 42});
 
       // Act
       final response = await route.onRequest(mockContext, pathId);

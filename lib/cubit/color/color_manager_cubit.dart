@@ -2,7 +2,7 @@ import 'package:broadcast_bloc/broadcast_bloc.dart';
 import 'package:dart_frog_backend_demo/model/color/color_model.dart';
 
 class ColorManagerCubit extends BroadcastCubit<ColorMixModel> {
-  ColorManagerCubit() : super(ColorMixModel());
+  new() : super(ColorMixModel());
 
   static const int maxRecentHistory = 10;
 

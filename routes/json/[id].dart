@@ -13,7 +13,7 @@ curl --request DELETE --url http://localhost:8080/json/<id>
 */
 
 FutureOr<Response> onRequest(RequestContext context, String id) async {
-  return switch (context.request.method) {
+  return await switch (context.request.method) {
     .get => _get(context, id),
     .put => _put(context, id),
     .delete => _delete(context, id),

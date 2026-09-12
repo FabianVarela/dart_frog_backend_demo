@@ -6,14 +6,13 @@ typedef ColorRGB = ({int red, int green, int blue});
 
 @JsonSerializable()
 class ColorMixModel {
-  ColorMixModel({
+  new({
     this.currentColor = const (red: 128, green: 128, blue: 128),
     this.users = const [],
     this.colorHistory = const [],
   });
 
-  factory ColorMixModel.fromJson(Map<String, dynamic> json) =>
-      _$ColorMixModelFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$ColorMixModelFromJson(json);
 
   final ColorRGB currentColor;
   final List<String> users;
@@ -36,13 +35,12 @@ class ColorMixModel {
 
 @JsonSerializable()
 class ColorModel {
-  ColorModel({
+  new({
     this.color = const (red: 128, green: 128, blue: 128),
     this.lastUpdateBy = 'system',
   }) : lastUpdate = DateTime.now();
 
-  factory ColorModel.fromJson(Map<String, dynamic> json) =>
-      _$ColorModelFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$ColorModelFromJson(json);
 
   final ColorRGB color;
   final String lastUpdateBy;
